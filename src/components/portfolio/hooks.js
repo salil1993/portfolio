@@ -5,20 +5,21 @@ export function useInView(threshold = 0.15) {
 	const [inView, setInView] = useState(false);
 
 	useEffect(() => {
-		const node = ref.current;
-		if (!node) return undefined;
-
+		const el = ref.current;
+		if (!el || typeof IntersectionObserver === "undefined") {
+			setInView(true);
+			return undefined;
+		}
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				if (entry.isIntersecting) {
 					setInView(true);
-					observer.unobserve(node);
+					observer.disconnect();
 				}
 			},
-			{ threshold, rootMargin: "0px 0px -40px 0px" }
+			{ threshold }
 		);
-
-		observer.observe(node);
+		observer.observe(el);
 		return () => observer.disconnect();
 	}, [threshold]);
 
@@ -26,7 +27,7 @@ export function useInView(threshold = 0.15) {
 }
 
 export function useCountUp(target, active, duration = 1400) {
-	const [value, setValue] = useState(0);
+	const [value, setValue] = useState(target);
 
 	useEffect(() => {
 		if (!active) return undefined;
