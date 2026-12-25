@@ -4,67 +4,61 @@ import INFO from "../../data/user";
 const Hero = () => {
 	const { hero, main } = INFO;
 	const [roleIndex, setRoleIndex] = useState(0);
-	const [elapsed, setElapsed] = useState(0);
 
 	useEffect(() => {
-		const clock = setInterval(() => setElapsed((s) => s + 1), 1000);
 		const roles = setInterval(() => {
 			setRoleIndex((i) => (i + 1) % hero.roles.length);
 		}, 2600);
-		return () => {
-			clearInterval(clock);
-			clearInterval(roles);
-		};
+		return () => clearInterval(roles);
 	}, [hero.roles.length]);
 
-	const seconds = String(elapsed % 60).padStart(2, "0");
-	const minutes = String(Math.floor(elapsed / 60) % 60).padStart(2, "0");
-
 	const scrollTo = (href) => (e) => {
+		if (!href?.startsWith("#")) return;
 		e.preventDefault();
-		const id = href.replace("#", "");
-		const el = document.getElementById(id);
-		if (el) el.scrollIntoView({ behavior: "smooth" });
+		const target = document.querySelector(href);
+		if (target) target.scrollIntoView({ behavior: "smooth" });
 	};
 
 	return (
-		<section className="pf-hero" id="home">
-			<div className="pf-hero-meta">
-				<span className="dot" aria-hidden="true" />
-				<span>
-					REC · TAKE 01 · 00:{minutes}:{seconds}
-				</span>
-			</div>
+		<section id="top" className="pf-hero">
+			<div className="pf-hero-inner">
+				<div className="pf-hero-meta">
+					<span className="dot" aria-hidden="true" />
+					<span>Open to Senior &amp; Lead Mobile Engineer Roles</span>
+				</div>
 
-			<p className="pf-hero-tagline">{main.tagline}</p>
-			<h1 className="pf-hero-brand">{main.brand}</h1>
+				<h1 className="pf-hero-title">
+					{hero.greeting}{" "}
+					<span className="accent">{main.name.split(" ")[0]}</span>,
+					<br />
+					<span key={roleIndex} className="pf-hero-role">
+						{hero.roles[roleIndex]}
+					</span>
+				</h1>
 
-			<div className="pf-hero-roles" aria-live="polite">
-				<span key={roleIndex}>{hero.roles[roleIndex]}</span>
-			</div>
+				<p className="pf-hero-desc">{hero.description}</p>
 
-			<p className="pf-hero-desc">{hero.description}</p>
+				<div className="pf-hero-ctas">
+					<a
+						href={hero.ctaPrimary.href}
+						className="pf-btn pf-btn-primary"
+						onClick={scrollTo(hero.ctaPrimary.href)}
+					>
+						{hero.ctaPrimary.label}
+					</a>
+					<a
+						href={hero.ctaSecondary.href}
+						className="pf-btn pf-btn-ghost"
+						onClick={scrollTo(hero.ctaSecondary.href)}
+					>
+						{hero.ctaSecondary.label}
+					</a>
+				</div>
 
-			<div className="pf-hero-ctas">
-				<a
-					href={hero.ctaPrimary.href}
-					className="pf-btn pf-btn-primary"
-					onClick={scrollTo(hero.ctaPrimary.href)}
-				>
-					{hero.ctaPrimary.label}
-				</a>
-				<a
-					href={hero.ctaSecondary.href}
-					className="pf-btn pf-btn-ghost"
-					onClick={scrollTo(hero.ctaSecondary.href)}
-				>
-					{hero.ctaSecondary.label}
-				</a>
-			</div>
-
-			<div className="pf-hero-scroll">
-				<span className="pf-hero-scroll-line" aria-hidden="true" />
-				<span>Scroll</span>
+				<div className="pf-hero-scroll">
+					<span className="pf-hero-scroll-line" aria-hidden="true" />
+					<span>Scroll</span>
+				</div>
 			</div>
 		</section>
 	);
