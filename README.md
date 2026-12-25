@@ -1,73 +1,60 @@
-# Getting Started with Create React App
+# Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A single-page personal portfolio site for a React Native / mobile developer, built with React (Create React App).
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Single-page layout with sections: Hero, About, Skills, Featured Projects, Services, Experience and Contact
+- All site content (bio, skills, projects, services, experience, social links) is driven from one data file, `src/data/user.js`
+- Legacy routes (`/about`, `/projects`, `/contact`) redirect to the matching section anchors on the home page
+- SEO metadata via `react-helmet`
+- Optional Google Analytics (GA4) support through `react-ga4`; disabled while `TRACKING_ID` in `src/data/tracking.js` is empty
+- Medium RSS helper (`src/utils/mediumService.js`) for fetching articles
+- Deployment configs for Netlify (`netlify.toml`) and GitHub Pages (GitHub Actions workflows)
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 19, React Router 6
+- Create React App (`react-scripts` 5)
+- styled-components, Font Awesome icons, plain CSS
+- Testing Library / Jest
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+Prerequisites: Node.js and npm.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/salil1993/portfolio.git
+cd portfolio
+npm install
+npm start
+```
 
-### `npm run build`
+The app runs at http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Other scripts:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build   # production build into ./build
+npm test        # run tests in watch mode
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To customise the site, edit `src/data/user.js` (content), `src/data/seo.js` (metadata) and `src/data/tracking.js` (analytics ID).
 
-### `npm run eject`
+## Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+public/                    Static assets, index.html, manifest
+src/
+  components/portfolio/    Page sections (Hero, About, Skills, Projects, ...)
+  components/              Other shared and legacy components
+  data/                    Site content, SEO and tracking config
+  pages/                   Route pages (homepage is the main one)
+  utils/mediumService.js   Medium RSS feed helper
+netlify.toml               Netlify build and SPA redirect config
+.github/workflows/         GitHub Pages deploy workflows
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Author
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-
-[![Netlify Status](https://api.netlify.com/api/v1/badges/b0cf8fb3-ad51-4251-9bc2-e8ecdd3c616b/deploy-status)](https://app.netlify.com/projects/fascinating-muffin-d916f9/deploys)
+Salil Samdarshy - https://github.com/salil1993
